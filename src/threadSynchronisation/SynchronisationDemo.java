@@ -1,18 +1,19 @@
 package threadSynchronisation;
 
 public class SynchronisationDemo {
-    private static int counter = 0;
+    private static int counter1 = 0;
+    private static int counter2 = 0;
 
     static void main(String[] args) {
         Thread one = new Thread(() -> {
             for (int i = 0; i < 10000; i++) {
-                increment();
+                increment1();
             }
         });
 
         Thread two = new Thread(() -> {
             for (int i = 0; i < 10000; i++) {
-                increment();
+                increment2();
             }
         });
 
@@ -26,10 +27,14 @@ public class SynchronisationDemo {
             throw new RuntimeException(e);
         }
 
-        System.out.println("Counter value : " + counter);
+        System.out.println("Counter value : " + counter1 + " -- " + counter2);
     }
 
-    private synchronized static void increment() {
-        counter++;
+    private synchronized static void increment1() {
+        counter1++;
+    }
+
+    private synchronized static void increment2() {
+        counter2++;
     }
 }
