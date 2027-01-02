@@ -3,11 +3,12 @@ package executorService;
 import java.util.concurrent.*;
 
 public class CallableDemo {
-    static void main(String[] args) throws ExecutionException, InterruptedException {
+    static void main(String[] args) throws ExecutionException, InterruptedException, TimeoutException {
         try (ExecutorService executorService = Executors.newFixedThreadPool(2)) {
             Future<Integer> result = executorService.submit(new ReturnValueTask());
 
-            System.out.println(result.get());
+            System.out.println(result.get(1, TimeUnit.SECONDS));
+            System.out.println("Main thread execution completed!");
         }
     }
 }
@@ -15,6 +16,7 @@ public class CallableDemo {
 class ReturnValueTask implements Callable<Integer> {
     @Override
     public Integer call() throws Exception {
+        Thread.sleep(5000);
         return 12;
     }
 }
